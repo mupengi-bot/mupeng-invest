@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>무펭이즘(Mupengism) — 종합 투자계획서</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1e3a5f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(138, 180, 248, 0.1) 0%, transparent 70%);
+            top: -250px;
+            right: -250px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #8ab4f8 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #8ab4f8;
+            margin-bottom: 2rem;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            color: #b0b0b0;
+            max-width: 800px;
+            margin-bottom: 3rem;
+        }
+
+        /* Section */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #1e1e1e;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #8ab4f8;
+            border-left: 5px solid #8ab4f8;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            color: #8ab4f8;
+        }
+
+        h4 {
+            font-size: 1.4rem;
+            margin: 1.5rem 0 0.8rem;
+            color: #b0b0b0;
+        }
+
+        p, li {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li::before {
+            content: '▸';
+            color: #8ab4f8;
+            font-weight: bold;
+            display: inline-block;
+            width: 1.5em;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #1e3a5f;
+            color: #8ab4f8;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #252525;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0a0a0a 100%);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #2a2a2a;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #8ab4f8;
+        }
+
+        .stat-card .number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #8ab4f8;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .label {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+        }
+
+        /* Chart Bars */
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .chart-bar .label {
+            width: 150px;
+            color: #b0b0b0;
+            font-size: 1rem;
+        }
+
+        .chart-bar .bar-container {
+            flex: 1;
+            height: 30px;
+            background: #1a1a1a;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chart-bar .bar {
+            height: 100%;
+            background: linear-gradient(90deg, #1e3a5f 0%, #8ab4f8 100%);
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #1e3a5f;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 20px 30px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            border: 1px solid #2a2a2a;
+            margin: 0 30px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: #8ab4f8;
+            border: 3px solid #0a0a0a;
+            border-radius: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-date {
+            font-size: 1.3rem;
+            color: #8ab4f8;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #8ab4f8 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 2rem 0;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(138, 180, 248, 0.4);
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0a0a0a 100%);
+            border-left: 5px solid #8ab4f8;
+            padding: 25px;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+
+        .highlight-box strong {
+            color: #8ab4f8;
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 3rem 0;
+        }
+
+        .team-member {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #2a2a2a;
+            text-align: center;
+        }
+
+        .team-member h4 {
+            color: #8ab4f8;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member .role {
+            color: #b0b0b0;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            border-top: 1px solid #1e1e1e;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: #606060;
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            h3 {
+                font-size: 1.5rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+            }
+
+            .timeline-content {
+                margin: 0 0 0 50px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>무펭이즘</h1>
+        <div class="subtitle">Mupengism — AI Agent Operating System</div>
+        <div class="tagline">
+            AI 산업이 CPU 전쟁을 하는 동안, 우리는 AI의 운영체제를 만듭니다<br>
+            기업마다 설치되어 24시간 업무를 자동 처리하는 AI 직원들
+        </div>
+        <a href="#ask" class="cta-button">투자 제안 보기</a>
+    </div>
+
+    <div class="container">
+
+        <!-- 1. Executive Summary -->
+        <section id="summary">
+            <h2>1. Executive Summary</h2>
+            
+            <div class="highlight-box">
+                <strong>핵심 제안:</strong> AI 에이전트 보안 운영 프로토콜 기반의 기업용 AI 자동화 플랫폼. 데이터 주권·보안·지속성이라는 기업 AI 도입의 3대 장벽을 물리적 인프라와 검증된 프로토콜로 해결합니다.
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">$47B</div>
+                    <div class="label">TAM (2030년)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">2사</div>
+                    <div class="label">유료 고객 실운영</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">₩19.9억</div>
+                    <div class="label">Y5 매출 전망</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">72%</div>
+                    <div class="label">인건비 절감율</div>
+                </div>
+            </div>
+
+            <h3>핵심 차별점</h3>
+            <ul>
+                <li><strong>물리적 해자:</strong> 온프레미스 전용 노드 설치, 데이터 외부 유출 원천 차단</li>
+                <li><strong>실증 기반 보안:</strong> 실운영 2사에서 검증된 4종 안전장치 (이론이 아닌 실전)</li>
+                <li><strong>시간의 해자:</strong> 3개월 사용 시 업무 맥락 축적, 교체 비용 발생 (고객 락인)</li>
+                <li><strong>HW+SW 통합 역량:</strong> 하드웨어 제작·설치·운영 + 소프트웨어 개발을 한 팀이 수행</li>
+            </ul>
+
+            <h3>비즈니스 모델 (5축 수익 구조)</h3>
+            <table>
+                <tr>
+                    <th>수익원</th>
+                    <th>내용</th>
+                    <th>금액 범위</th>
+                </tr>
+                <tr>
+                    <td>① 월 구독 운영유지보수</td>
+                    <td>반복매출의 핵심 (MRR)</td>
+                    <td>₩70만~₩200만/월</td>
+                </tr>
+                <tr>
+                    <td>② 초기 구축 서비스</td>
+                    <td>업무 분석 → 에이전트 설계 → 구축 → 교육</td>
+                    <td>₩1,500만~₩1억</td>
+                </tr>
+                <tr>
+                    <td>③ 전용 노드 하드웨어</td>
+                    <td>Lite / Pro / Enterprise</td>
+                    <td>₩129만~₩349만</td>
+                </tr>
+                <tr>
+                    <td>④ SDK 개발자 생태계</td>
+                    <td>오픈소스 → 인바운드 리드 → 엔터프라이즈 전환</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>⑤ AI 보안 컨설팅</td>
+                    <td>산업별 컴플라이언스, AI 기본법 자문</td>
+                    <td>별도 계약</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- 2. 시장 기회 -->
+        <section id="market">
+            <h2>2. 시장 기회</h2>
+
+            <h3>TAM / SAM / SOM</h3>
+            <table>
+                <tr>
+                    <th>구분</th>
+                    <th>시장 정의</th>
+                    <th>2024</th>
+                    <th>2030</th>
+                    <th>CAGR</th>
+                </tr>
+                <tr>
+                    <td><strong>TAM</strong></td>
+                    <td>글로벌 AI 에이전트 시장 전체</td>
+                    <td class="text-right">$7.8B</td>
+                    <td class="text-right">$47B</td>
+                    <td class="text-center">46%</td>
+                </tr>
+                <tr>
+                    <td><strong>SAM</strong></td>
+                    <td>엔터프라이즈 AI 에이전트 플랫폼</td>
+                    <td class="text-right">$1.2B</td>
+                    <td class="text-right">$16B</td>
+                    <td class="text-center">40%</td>
+                </tr>
+                <tr>
+                    <td><strong>SOM</strong></td>
+                    <td>국내 중소기업·스타트업 (점유율 1.5%)</td>
+                    <td class="text-right">-</td>
+                    <td class="text-right">$3.1M</td>
+                    <td class="text-center">-</td>
+                </tr>
+            </table>
+            <p style="font-size: 0.9rem; color: #888;">출처: MarketsandMarkets AI Agents Market Report 2025</p>
+
+            <h3>주요 시장 트렌드</h3>
+            <ul>
+                <li><strong>AI 챗봇 → AI 에이전트 패러다임 전환:</strong> 질문-응답형에서 자율 행동형으로 급격한 전환 (MCP 프로토콜 업계 표준화)</li>
+                <li><strong>보안 위협 현실화:</strong> 2026년 2월 네이버·카카오, 자율형 AI 에이전트 사내 사용 전면 금지 → AI 보안 운영 수요 폭발</li>
+                <li><strong>AI 기본법 시행:</strong> 2026년 1월 22일 시행, 고위험 AI 시스템 보안·투명성·감사 의무화</li>
+                <li><strong>기업 AI 도입 실패율 72%:</strong> 도입 후 3개월 내 사용 중단 (주요 원인: 복잡성, 보안, 지속 관리 부재)</li>
+                <li><strong>SaaS → AOS 구조 전환:</strong> 소프트웨어를 파는 시대 → AI 노동력을 설치하는 시대로</li>
+            </ul>
+
+            <h3>타겟 고객 (3단계)</h3>
+            <table>
+                <tr>
+                    <th>Phase</th>
+                    <th>대상</th>
+                    <th>규모</th>
+                    <th>접근 전략</th>
+                </tr>
+                <tr>
+                    <td>Phase 1 (2026~2027)</td>
+                    <td>TIPS·청창사 선정 스타트업</td>
+                    <td>500개사</td>
+                    <td>직접 영업, 포네이처스 레퍼런스</td>
+                </tr>
+                <tr>
+                    <td>Phase 2 (2027~2028)</td>
+                    <td>중소기업 (10~100명)</td>
+                    <td>5,000개사</td>
+                    <td>파트너 채널, 업종별 템플릿</td>
+                </tr>
+                <tr>
+                    <td>Phase 3 (2028~2030)</td>
+                    <td>글로벌 (일본·동남아)</td>
+                    <td>-</td>
+                    <td>엔터프라이즈 세일즈</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- 3. 문제 정의 -->
+        <section id="problem">
+            <h2>3. 문제 정의</h2>
+
+            <h3>기업의 AI 도입 장벽</h3>
+            <table>
+                <tr>
+                    <th>문제</th>
+                    <th>현황</th>
+                    <th>영향</th>
+                </tr>
+                <tr>
+                    <td><strong>데이터 보안 우려</strong></td>
+                    <td>클라우드 AI는 데이터를 외부로 전송</td>
+                    <td>금융·의료·법률 등 규제 산업 도입 불가</td>
+                </tr>
+                <tr>
+                    <td><strong>AI 오작동 리스크</strong></td>
+                    <td>예측 불가능한 동작, 통제 부재</td>
+                    <td>네이버·카카오 AI 에이전트 사용 금지</td>
+                </tr>
+                <tr>
+                    <td><strong>도입 후 방치</strong></td>
+                    <td>3개월 내 72% 사용 중단</td>
+                    <td>ROI 실패, AI 투자 손실</td>
+                </tr>
+                <tr>
+                    <td><strong>맥락 상실</strong></td>
+                    <td>매번 동일한 설명 반복</td>
+                    <td>업무 효율 저하, 사용자 피로</td>
+                </tr>
+                <tr>
+                    <td><strong>복잡한 도입 과정</strong></td>
+                    <td>개발자 필요, 3~6개월 소요</td>
+                    <td>중소기업 AI 도입 진입장벽</td>
+                </tr>
+            </table>
+
+            <div class="highlight-box">
+                <strong>핵심 인사이트:</strong> 기업에게 필요한 것은 "더 똑똑한 AI 모델"이 아니라 "AI를 안전하게 운영할 수 있는 환경"입니다. ChatGPT가 CPU라면, 무펭이즘은 Windows입니다.
+            </div>
+        </section>
+
+        <!-- 4. 솔루션 -->
+        <section id="solution">
+            <h2>4. 솔루션</h2>
+
+            <h3>3계층 아키텍처</h3>
+            <table>
+                <tr>
+                    <th>Layer</th>
+                    <th>기능</th>
+                    <th>차별점</th>
+                </tr>
+                <tr>
+                    <td><strong>Layer 1<br>물리적 인프라</strong></td>
+                    <td>전용 에이전트 노드 (온프레미스 하드웨어)</td>
+                    <td>데이터가 사내에서만 처리, 외부 유출 원천 차단</td>
+                </tr>
+                <tr>
+                    <td><strong>Layer 2<br>보안 프로토콜</strong></td>
+                    <td>4종 안전장치 기본 탑재</td>
+                    <td>실운영 2사에서 검증 완료 (이론이 아닌 실전)</td>
+                </tr>
+                <tr>
+                    <td><strong>Layer 3<br>자동화 엔진</strong></td>
+                    <td>업무 맥락 자동 축적 (L1/L2/L3 메모리)</td>
+                    <td>3개월 사용 시 맥락 설명 시간 90% 감소</td>
+                </tr>
+            </table>
+
+            <h3>4종 보안 안전장치</h3>
+            <ul>
+                <li><strong>외부 행동 제한:</strong> 승인되지 않은 외부 API 호출·이메일 발송 차단</li>
+                <li><strong>데이터 삭제 방지:</strong> 중요 파일·데이터베이스 삭제 전 승인 필수</li>
+                <li><strong>급박한 의사결정 경고:</strong> 고액 결제·계약 등 중요 행동 시 실시간 알림</li>
+                <li><strong>행동 감사 로그:</strong> 모든 에이전트 행동 기록, 사후 추적 가능</li>
+            </ul>
+
+            <h3>6개 훅(Hooks) 기반 서브 에이전트 병렬 처리</h3>
+            <p>메인 에이전트가 복합 태스크를 분석하여 서브 에이전트(노드)를 자동 생성, 병렬 처리 후 결과를 종합합니다.</p>
+            
+            <div class="highlight-box">
+                <strong>실전 사례:</strong> "VC 300곳에 맞춤형 콜드메일 발송" 단일 지시 → 메인 에이전트가 투자사별 맞춤 메시지 생성·발송·응답 추적을 서브 에이전트에 분배 → 동시 처리. 수동 1주일 → 에이전트 2시간.
+            </div>
+
+            <h3>실전 자동화 기능 (검증 완료)</h3>
+            <ul>
+                <li>이메일·견적 자동화 (고객 요구사항 분석 → 견적서 생성 → 발송)</li>
+                <li>VC 콜드메일 300곳 발송 (투자사 맞춤형 IR 메일 자동 생성)</li>
+                <li>브라우저 자동화 (크몽 등 플랫폼 접속 → 서비스 등록/관리)</li>
+                <li>인스타그램·SNS 자동화 (DM 자동응답, 콘텐츠 포스팅)</li>
+                <li>IoT 기반 시스템 구축 (하드웨어 노드 연동 에이전트 실행)</li>
+                <li>콘텐츠 자동화 (카드뉴스, 블로그 기획→생성→발행)</li>
+            </ul>
+        </section>
+
+        <!-- 5. 제품 라인업 -->
+        <section id="products">
+            <h2>5. 제품 라인업</h2>
+
+            <h3>하드웨어 노드</h3>
+            <table>
+                <tr>
+                    <th>모델</th>
+                    <th>사양</th>
+                    <th>가격</th>
+                    <th>타겟</th>
+                </tr>
+                <tr>
+                    <td><strong>Lite</strong></td>
+                    <td>Mac Mini M2, 8GB RAM, 256GB SSD</td>
+                    <td>₩129만</td>
+                    <td>스타트업 초기 (1~10명)</td>
+                </tr>
+                <tr>
+                    <td><strong>Pro</strong></td>
+                    <td>Mac Mini M2 Pro, 16GB RAM, 512GB SSD</td>
+                    <td>₩239만</td>
+                    <td>중소기업 (10~50명)</td>
+                </tr>
+                <tr>
+                    <td><strong>Enterprise</strong></td>
+                    <td>Mac Mini M2 Pro, 32GB RAM, 1TB SSD</td>
+                    <td>₩349만</td>
+                    <td>대기업 (50명~)</td>
+                </tr>
+            </table>
+
+            <h3>클라우드 SaaS (박스 없이도 사용 가능)</h3>
+            <table>
+                <tr>
+                    <th>플랜</th>
+                    <th>월 구독료</th>
+                    <th>기능</th>
+                </tr>
+                <tr>
+                    <td><strong>Business</strong></td>
+                    <td>₩70만/월</td>
+                    <td>기본 자동화 + 보안 프로토콜 + 월 관리</td>
+                </tr>
+                <tr>
+                    <td><strong>Enterprise</strong></td>
+                    <td>₩200만/월~</td>
+                    <td>멀티테넌트 + 산업별 컴플라이언스 + 전담 지원</td>
+                </tr>
+            </table>
+
+            <h3>컨설팅 서비스</h3>
+            <ul>
+                <li><strong>초기 구축:</strong> 업무 분석 → 에이전트 설계 → 구축 → 교육 (₩1,500만~₩1억)</li>
+                <li><strong>AI 보안 컨설팅:</strong> 산업별 컴플라이언스 대응, AI 기본법 준수 자문</li>
+                <li><strong>업종 맞춤 자동화:</strong> 제조·물류·유통·금융 등 업종별 템플릿 제공</li>
+            </ul>
+        </section>
+
+        <!-- 6. 비즈니스 모델 -->
+        <section id="business-model">
+            <h2>6. 비즈니스 모델</h2>
+
+            <h3>5축 수익 구조</h3>
+            <div class="chart-bar">
+                <div class="label">월 구독 (MRR)</div>
+                <div class="bar-container">
+                    <div class="bar" style="width: 85%;">핵심 (85%)</div>
+                </div>
+            </div>
+            <div class="chart-bar">
+                <div class="label">초기 구축</div>
+                <div class="bar-container">
+                    <div class="bar" style="width: 70%;">고부가 (70%)</div>
+                </div>
+            </div>
+            <div class="chart-bar">
+                <div class="label">하드웨어 판매</div>
+                <div class="bar-container">
+                    <div class="bar" style="width: 60%;">진입장벽 (60%)</div>
+                </div>
+            </div>
+            <div class="chart-bar">
+                <div class="label">SDK 생태계</div>
+                <div class="bar-container">
+                    <div class="bar" style="width: 50%;">인바운드 (50%)</div>
+                </div>
+            </div>
+            <div class="chart-bar">
+                <div class="label">AI 컨설팅</div>
+                <div class="bar-container">
+                    <div class="bar" style="width: 40%;">확장 (40%)</div>
+                </div>
+            </div>
+
+            <h3>유닛 이코노믹스</h3>
+            <table>
+                <tr>
+                    <th>지표</th>
+                    <th>값</th>
+                    <th>벤치마크</th>
+                </tr>
+                <tr>
+                    <td><strong>CAC (고객 획득 비용)</strong></td>
+                    <td>₩560만</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>LTV (고객 생애 가치, 3년)</strong></td>
+                    <td>₩3,200만</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>LTV / CAC</strong></td>
+                    <td>5.7x</td>
+                    <td>건강 (3x 이상)</td>
+                </tr>
+                <tr>
+                    <td><strong>Gross Margin</strong></td>
+                    <td>92%</td>
+                    <td>SaaS 수준</td>
+                </tr>
+                <tr>
+                    <td><strong>Payback Period</strong></td>
+                    <td>6개월</td>
+                    <td>우수 (12개월 이하)</td>
+                </tr>
+            </table>
+
+            <h3>고객 획득 전략</h3>
+            <ul>
+                <li><strong>SDK 인바운드 리드:</strong> 오픈소스 커뮤니티(npm 1,595건, GitHub 86 포크) → 개발자 유입 → 엔터프라이즈 전환</li>
+                <li><strong>레퍼런스 세일즈:</strong> 유료 고객 2사(포네이처스, STACK 컨테이너) 성공 사례 활용</li>
+                <li><strong>검색 노출:</strong> 네이버 "학생회 AI" 검색 1위</li>
+                <li><strong>파트너 채널:</strong> TIPS·청창사 선정 기업 네트워크 활용</li>
+            </ul>
+        </section>
+
+        <!-- 7. 경쟁 우위 & 해자 -->
+        <section id="moat">
+            <h2>7. 경쟁 우위 & 해자</h2>
+
+            <h3>경쟁사 비교</h3>
+            <table>
+                <tr>
+                    <th>구분</th>
+                    <th>ChatGPT (OpenAI)</th>
+                    <th>LangChain</th>
+                    <th>무펭이즘</th>
+                </tr>
+                <tr>
+                    <td><strong>포지셔닝</strong></td>
+                    <td>개인용 AI 도구</td>
+                    <td>개발자용 프레임워크</td>
+                    <td><strong>기업 운영용 플랫폼</strong></td>
+                </tr>
+                <tr>
+                    <td>데이터 보안</td>
+                    <td>클라우드 전송</td>
+                    <td>직접 구현 필요</td>
+                    <td><strong>온프레미스 기본</strong></td>
+                </tr>
+                <tr>
+                    <td>오작동 방지</td>
+                    <td>없음</td>
+                    <td>직접 구현 필요</td>
+                    <td><strong>검증된 4종 안전장치</strong></td>
+                </tr>
+                <tr>
+                    <td>업무 맥락 유지</td>
+                    <td>제한적</td>
+                    <td>직접 구현 필요</td>
+                    <td><strong>자동 축적 (3개월 90% 감소)</strong></td>
+                </tr>
+                <tr>
+                    <td>도입 난이도</td>
+                    <td>즉시</td>
+                    <td>개발 필요 (3~6개월)</td>
+                    <td><strong>1~2개월</strong></td>
+                </tr>
+                <tr>
+                    <td>지속 관리</td>
+                    <td>없음</td>
+                    <td>자체 운영</td>
+                    <td><strong>전문 팀 지원</strong></td>
+                </tr>
+            </table>
+
+            <h3>3가지 해자 (Moat)</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4 style="color: #8ab4f8;">물리적 해자</h4>
+                    <p>전용 노드 설치로 데이터 외부 유출 원천 차단. 교체 시 하드웨어 철거 필요.</p>
+                </div>
+                <div class="stat-card">
+                    <h4 style="color: #8ab4f8;">데이터 해자</h4>
+                    <p>업무 맥락 축적. 3개월 이상 사용 시 고객사 전용 지식베이스 구축, 교체 비용 기하급수 증가.</p>
+                </div>
+                <div class="stat-card">
+                    <h4 style="color: #8ab4f8;">네트워크 해자</h4>
+                    <p>고객 증가 → 보안 패턴·도메인 지식 축적 → 서비스 품질 향상 → 고객 유지율 상승.</p>
+                </div>
+            </div>
+
+            <h3>핵심 차별화 요소</h3>
+            <ul>
+                <li><strong>HW+SW 통합 역량:</strong> 대표가 하드웨어 제작과 소프트웨어 개발을 모두 수행 (MUFI 포토부스 22개 대학교 직접 제작·설치)</li>
+                <li><strong>실증 완료:</strong> 유료 고객 2사 실운영 중, MVP 단계 아님</li>
+                <li><strong>빠른 시장 선점:</strong> 국내 AI 에이전트 전문 운영 인프라 기업 거의 전무</li>
+            </ul>
+        </section>
+
+        <!-- 8. 트랙션 -->
+        <section id="traction">
+            <h2>8. 트랙션</h2>
+
+            <h3>무펭이즘 (AI 에이전트 운영) 실적</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">2사</div>
+                    <div class="label">유료 고객 실운영</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">₩1,680만</div>
+                    <div class="label">ARR (연간 반복매출)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">1,595건</div>
+                    <div class="label">SDK npm 설치 (4일)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">8건</div>
+                    <div class="label">신규 문의 대기</div>
+                </div>
+            </div>
+
+            <h3>유료 고객</h3>
+            <table>
+                <tr>
+                    <th>고객사</th>
+                    <th>업종</th>
+                    <th>구독료</th>
+                    <th>비고</th>
+                </tr>
+                <tr>
+                    <td><strong>포네이처스</strong></td>
+                    <td>AI 스타트업</td>
+                    <td>₩70만/월</td>
+                    <td>TIPS 2025 선정, CES 2026 수상</td>
+                </tr>
+                <tr>
+                    <td><strong>STACK 컨테이너</strong></td>
+                    <td>모듈형 공간 제작</td>
+                    <td>₩70만/월</td>
+                    <td>기술협약 체결, 구매확정</td>
+                </tr>
+            </table>
+
+            <h3>프로젝트 수행</h3>
+            <ul>
+                <li><strong>MBC충북 M프로젝트:</strong> 에이전트 기반 메타데이터 수집·분류·태깅 자동화</li>
+            </ul>
+
+            <h3>MUFI 포토부스 실적 (전신 사업)</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">₩4.98억</div>
+                    <div class="label">2025년 연간 매출</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">600,000명</div>
+                    <div class="label">누적 사용자</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">22개교</div>
+                    <div class="label">전국 대학교 설치</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">13,000명</div>
+                    <div class="label">회원 수</div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>핵심 인사이트:</strong> MUFI 포토부스의 사업 구조(하드웨어 제작·설치 + 소프트웨어 개발 + 월 관리 SaaS)가 무펭이즘의 사업 구조와 동일합니다. 검증된 비즈니스 모델을 AI 에이전트 시장에 적용하는 것입니다.
+            </div>
+        </section>
+
+        <!-- 9. 팀 소개 -->
+        <section id="team">
+            <h2>9. 팀 소개</h2>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <h4>정종현</h4>
+                    <div class="role">대표 / SW·HW 총괄</div>
+                    <ul style="text-align: left;">
+                        <li>MUFI 포토부스 창업 (2022~)</li>
+                        <li>전국 22개 대학교 직접 제작·설치</li>
+                        <li>풀스택 개발 + 하드웨어 제작 역량</li>
+                        <li>2025년 매출 ₩4.98억 달성</li>
+                        <li>충북청창사 13기 수료</li>
+                    </ul>
+                </div>
+
+                <div class="team-member">
+                    <h4>김동우</h4>
+                    <div class="role">사업 개발 / 데이터</div>
+                    <ul style="text-align: left;">
+                        <li>경영학과 졸업</li>
+                        <li>당근마켓 데이터팀 3년</li>
+                        <li>3회 창업 이력</li>
+                    </ul>
+                </div>
+
+                <div class="team-member">
+                    <h4>박동국</h4>
+                    <div class="role">하드웨어 설비 자문</div>
+                    <ul style="text-align: left;">
+                        <li>신흥기업 16년 근무</li>
+                        <li>전자장비 노이즈/항온습/전력량 전문</li>
+                        <li>데이터센터 인프라 설계 자문</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>채용 계획</h3>
+            <ul>
+                <li><strong>풀스택/AI 개발자 1명 (2026년 3~4월):</strong> AOS 플랫폼 + AI 엔진 핵심 개발</li>
+                <li><strong>개발 보조 인력 (파트타임):</strong> 프론트엔드/QA</li>
+            </ul>
+        </section>
+
+        <!-- 10. 재무 전망 -->
+        <section id="financials">
+            <h2>10. 재무 전망 (5년)</h2>
+
+            <h3>매출 전망 (기준 시나리오, 단위: 백만 원)</h3>
+            <table>
+                <tr>
+                    <th>항목</th>
+                    <th>Y1 (2026)</th>
+                    <th>Y2 (2027)</th>
+                    <th>Y3 (2028)</th>
+                    <th>Y4 (2029)</th>
+                    <th>Y5 (2030)</th>
+                </tr>
+                <tr>
+                    <td>하드웨어 판매</td>
+                    <td class="text-right">38</td>
+                    <td class="text-right">90</td>
+                    <td class="text-right">180</td>
+                    <td class="text-right">270</td>
+                    <td class="text-right">360</td>
+                </tr>
+                <tr>
+                    <td>SaaS 구독</td>
+                    <td class="text-right">30</td>
+                    <td class="text-right">144</td>
+                    <td class="text-right">410</td>
+                    <td class="text-right">816</td>
+                    <td class="text-right">1,272</td>
+                </tr>
+                <tr>
+                    <td>컨설팅</td>
+                    <td class="text-right">45</td>
+                    <td class="text-right">90</td>
+                    <td class="text-right">144</td>
+                    <td class="text-right">180</td>
+                    <td class="text-right">216</td>
+                </tr>
+                <tr>
+                    <td>데이터 라이선스</td>
+                    <td class="text-right">0</td>
+                    <td class="text-right">0</td>
+                    <td class="text-right">24</td>
+                    <td class="text-right">72</td>
+                    <td class="text-right">144</td>
+                </tr>
+                <tr style="background: #1e3a5f;">
+                    <td><strong>합계</strong></td>
+                    <td class="text-right"><strong>113</strong></td>
+                    <td class="text-right"><strong>324</strong></td>
+                    <td class="text-right"><strong>758</strong></td>
+                    <td class="text-right"><strong>1,338</strong></td>
+                    <td class="text-right"><strong>1,992</strong></td>
+                </tr>
+            </table>
+
+            <h3>손익 요약 (기준 시나리오, 단위: 백만 원)</h3>
+            <table>
+                <tr>
+                    <th>항목</th>
+                    <th>Y1</th>
+                    <th>Y2</th>
+                    <th>Y3</th>
+                    <th>Y4</th>
+                    <th>Y5</th>
+                </tr>
+                <tr>
+                    <td>매출</td>
+                    <td class="text-right">113</td>
+                    <td class="text-right">324</td>
+                    <td class="text-right">758</td>
+                    <td class="text-right">1,338</td>
+                    <td class="text-right">1,992</td>
+                </tr>
+                <tr>
+                    <td>비용</td>
+                    <td class="text-right">327</td>
+                    <td class="text-right">573</td>
+                    <td class="text-right">978</td>
+                    <td class="text-right">1,410</td>
+                    <td class="text-right">1,848</td>
+                </tr>
+                <tr style="background: #1e3a5f;">
+                    <td><strong>영업이익</strong></td>
+                    <td class="text-right">-214</td>
+                    <td class="text-right">-249</td>
+                    <td class="text-right">-220</td>
+                    <td class="text-right">-72</td>
+                    <td class="text-right"><strong>144</strong></td>
+                </tr>
+                <tr>
+                    <td>누적 적자</td>
+                    <td class="text-right">-214</td>
+                    <td class="text-right">-463</td>
+                    <td class="text-right">-683</td>
+                    <td class="text-right">-755</td>
+                    <td class="text-right">-611</td>
+                </tr>
+            </table>
+
+            <h3>시나리오 분석</h3>
+            <table>
+                <tr>
+                    <th>지표</th>
+                    <th>Conservative</th>
+                    <th>Base</th>
+                    <th>Optimistic</th>
+                </tr>
+                <tr>
+                    <td>Y5 누적 고객</td>
+                    <td class="text-center">60</td>
+                    <td class="text-center">106</td>
+                    <td class="text-center">160</td>
+                </tr>
+                <tr>
+                    <td>Y5 매출</td>
+                    <td class="text-right">₩10.8억</td>
+                    <td class="text-right">₩19.9억</td>
+                    <td class="text-right">₩32.0억</td>
+                </tr>
+                <tr>
+                    <td>BEP 시점</td>
+                    <td class="text-center">Y6 초</td>
+                    <td class="text-center">Y5</td>
+                    <td class="text-center">Y4 중반</td>
+                </tr>
+                <tr>
+                    <td>Y5 영업이익률</td>
+                    <td class="text-center">-5%</td>
+                    <td class="text-center">7%</td>
+                    <td class="text-center">15%</td>
+                </tr>
+            </table>
+
+            <div class="highlight-box">
+                <strong>핵심:</strong> Y5 흑자 전환, 65배 성장 (Y1 ₩1.1억 → Y5 ₩19.9억). MRR 기반 안정적 반복매출 구조.
+            </div>
+        </section>
+
+        <!-- 11. 투자 제안 -->
+        <section id="ask">
+            <h2>11. 투자 제안 (Ask)</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">₩2억</div>
+                    <div class="label">Pre-Seed 라운드</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">5%</div>
+                    <div class="label">지분 희석</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">₩40억</div>
+                    <div class="label">Pre-money Valuation</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">₩10억</div>
+                    <div class="label">총 확보 자금 (TIPS 포함)</div>
+                </div>
+            </div>
+
+            <h3>투자금 사용 계획 (₩2억)</h3>
+            <table>
+                <tr>
+                    <th>항목</th>
+                    <th>금액</th>
+                    <th>비율</th>
+                    <th>비고</th>
+                </tr>
+                <tr>
+                    <td>CTO 채용</td>
+                    <td class="text-right">6,000만</td>
+                    <td class="text-center">30%</td>
+                    <td>기술 리더십 보강</td>
+                </tr>
+                <tr>
+                    <td>하드웨어 재고</td>
+                    <td class="text-right">5,000만</td>
+                    <td class="text-center">25%</td>
+                    <td>Mac Mini 50대 구매</td>
+                </tr>
+                <tr>
+                    <td>영업 인력</td>
+                    <td class="text-right">4,000만</td>
+                    <td class="text-center">20%</td>
+                    <td>영업 팀 확충</td>
+                </tr>
+                <tr>
+                    <td>마케팅</td>
+                    <td class="text-right">2,000만</td>
+                    <td class="text-center">10%</td>
+                    <td>초기 바이럴 생성</td>
+                </tr>
+                <tr>
+                    <td>운영비</td>
+                    <td class="text-right">3,000만</td>
+                    <td class="text-center">15%</td>
+                    <td>오피스, 서버</td>
+                </tr>
+            </table>
+
+            <h3>향후 투자 라운드</h3>
+            <table>
+                <tr>
+                    <th>단계</th>
+                    <th>시기</th>
+                    <th>금액</th>
+                    <th>지분</th>
+                </tr>
+                <tr>
+                    <td><strong>Pre-Seed</strong></td>
+                    <td>2026 하반기</td>
+                    <td>₩2억</td>
+                    <td>5%</td>
+                </tr>
+                <tr>
+                    <td><strong>TIPS</strong></td>
+                    <td>2027 상반기</td>
+                    <td>₩8억</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td><strong>Series A</strong></td>
+                    <td>2028</td>
+                    <td>₩20억~</td>
+                    <td>10~15%</td>
+                </tr>
+            </table>
+
+            <h3>출구 전략 (Exit)</h3>
+            <ul>
+                <li><strong>2030년 IPO 준비:</strong> ARR ₩50억 이상, 유료 고객 100곳 달성</li>
+                <li><strong>전략적 M&A:</strong> 글로벌 AI 플랫폼 기업과의 제휴·인수 가능성</li>
+            </ul>
+
+            <div class="highlight-box" style="text-align: center; font-size: 1.3rem;">
+                <strong>왜 지금인가?</strong><br>
+                AI 에이전트 보안 운영 시장은 지금 형성되고 있습니다. 선점 효과가 모든 것을 결정하는 시장에서, 유료 고객 2사 실운영과 SDK 트랙션을 보유한 팀은 우리뿐입니다.
+            </div>
+        </section>
+
+        <!-- 12. 로드맵 -->
+        <section id="roadmap">
+            <h2>12. 로드맵</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2026 상반기</div>
+                        <h4>MVP → 상용화 고도화</h4>
+                        <ul>
+                            <li>풀스택/AI 개발자 1명 채용</li>
+                            <li>AOS 플랫폼 v1.0 개발 착수</li>
+                            <li>전용 노드 프로토타입 5대 제작</li>
+                            <li>기존 유료 고객 2곳 PoC 완료</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2026 하반기</div>
+                        <h4>유료 고객 15곳 확보</h4>
+                        <ul>
+                            <li>온보딩 자동화 완료 (웹 대시보드)</li>
+                            <li>MRR ₩1,050만 달성</li>
+                            <li>전용 노드 양산 체계 구축</li>
+                            <li>법인전환 완료</li>
+                            <li>Pre-Seed ₩2억 투자유치</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2027</div>
+                        <h4>매출 확대 및 TIPS</h4>
+                        <ul>
+                            <li>유료 고객 30곳 확보</li>
+                            <li>ARR ₩5억 이상</li>
+                            <li>TIPS ₩8억 R&D 지원금 확보</li>
+                            <li>멀티테넌트 아키텍처 완성</li>
+                            <li>산업별 컴플라이언스 패키지</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2028</div>
+                        <h4>Series A 및 글로벌 진출</h4>
+                        <ul>
+                            <li>유료 고객 60곳 이상</li>
+                            <li>ARR ₩10억 이상</li>
+                            <li>Series A ₩20억 투자유치</li>
+                            <li>일본·동남아 시장 진출</li>
+                            <li>모듈러 데이터센터 프로토타입</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2029~2030</div>
+                        <h4>IPO 준비</h4>
+                        <ul>
+                            <li>유료 고객 100곳 이상</li>
+                            <li>ARR ₩50억 이상</li>
+                            <li>Y5 흑자 전환 달성</li>
+                            <li>기업공개(IPO) 또는 전략적 M&A</li>
+                            <li>글로벌 AI 에이전트 인프라 표준 확립</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 4rem;">
+                <h3 style="color: #8ab4f8; margin: 0 0 1rem 0;">최종 비전: 에이전트 전용 모듈러 데이터센터</h3>
+                <p>궁극적으로 자체 랙 모듈러 데이터센터를 구축하여 에이전트 전용 인프라를 제공하는 것이 최종 목표입니다. AI 에이전트 시장의 AWS가 되는 것, 그것이 무펭이즘의 비전입니다.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3 style="color: #8ab4f8; margin-bottom: 2rem;">함께 AI의 미래를 만들어갑니다</h3>
+            <p><strong>Contact</strong></p>
+            <p>Email: jong@mupengyi.com</p>
+            <p>Instagram: @jong_mufi</p>
+            <p>Website: mupengyi.com</p>
+            <br>
+            <p style="font-size: 0.9rem;">본 투자계획서는 2026년 2월 기준으로 작성되었습니다.</p>
+            <p style="font-size: 0.9rem;">© 2026 Mupengism. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
